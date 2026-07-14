@@ -1,0 +1,18 @@
+# État Terraform (contient des données potentiellement sensibles, jamais versionné tel quel)
+# Pour un usage en équipe, utiliser un backend Terraform distant chiffré
+# (S3 + chiffrement + verrouillage DynamoDB, par exemple), jamais l'état local par défaut.
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# Clé privée SSH téléchargée manuellement depuis la console AWS (key_pair.tf ne fait
+# que référencer la paire de clés existante) — jamais versionnée
+*.pem
+
+# Variables locales personnalisées (peuvent contenir des CIDR/valeurs propres à ta machine)
+terraform.tfvars
+
+# Logs et fichiers de plan
+*.tfplan
+crash.log

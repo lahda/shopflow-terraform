@@ -1,0 +1,19 @@
+# terraform.tfvars.example
+# Copie ce fichier en "terraform.tfvars" et personnalise les valeurs.
+# terraform.tfvars ne doit JAMAIS être commité dans Git s'il contient des
+# informations sensibles (voir .gitignore fourni).
+
+aws_region   = "eu-west-3"
+environment  = "staging"
+project_name = "shopflow"
+
+key_pair_name        = "shopflow-key"            # nom de la paire de clés créée MANUELLEMENT dans la console AWS (EC2 > Key Pairs)
+ssh_private_key_path = "~/.ssh/shopflow-key.pem" # chemin local vers le .pem téléchargé au moment de la création de la paire de clés
+allowed_ssh_cidr     = "203.0.113.5/32"          # remplace par TON IP publique (vérifie avec: curl ifconfig.me)
+
+instance_type_control = "t3.micro"
+instance_type_web     = "t3.micro"
+instance_type_app     = "t3.medium"
+instance_type_db      = "t3.medium"
+
+deploy_control_node = true # false si tu pilotes ShopFlow depuis ta machine locale
